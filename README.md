@@ -11,6 +11,10 @@ This project is designed as a production-minded game architecture showcase: dete
 
 > **Important:** "Chicken Invaders" is a trademarked franchise (InterAction Studios). This repository name is for internal/dev usage only. A non-infringing product name should be used before public release.
 
+## Demo
+
+https://github.com/user-attachments/assets/1722be9a-90c1-424f-8559-856e3365f40d
+
 ## Why this project
 
 - Demonstrates real-world **Flutter game engineering** beyond UI demos.
