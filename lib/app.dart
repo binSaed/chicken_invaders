@@ -496,7 +496,7 @@ class _ThemedScreenBackground extends StatelessWidget {
         return const RadialGradient(
           center: Alignment(0.0, -0.4),
           radius: 1.4,
-          colors: [Color(0xFF311B92), Color(0xFF1A0033), Color(0xFF000010)],
+          colors: [Colors.black, Colors.black],
         );
     }
   }
