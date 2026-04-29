@@ -48,7 +48,7 @@ class _GameAppState extends State<GameApp> {
   async.Timer? _bannerTimer;
   int _waveBannerNumber = 0;
   LevelCompleteSummary? _levelCompleteSummary;
-  LevelTheme _activeTheme = LevelTheme.pasture;
+  LevelTheme? _activeTheme;
 
   @override
   void initState() {
@@ -449,7 +449,7 @@ class _GameAppState extends State<GameApp> {
 class _ThemedScreenBackground extends StatelessWidget {
   const _ThemedScreenBackground({required this.theme});
 
-  final LevelTheme theme;
+  final LevelTheme? theme;
 
   @override
   Widget build(BuildContext context) {
@@ -459,7 +459,15 @@ class _ThemedScreenBackground extends StatelessWidget {
     );
   }
 
-  Gradient _gradientFor(LevelTheme theme) {
+  Gradient _gradientFor(LevelTheme? theme) {
+    if (theme == null) {
+      return const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Colors.black, Colors.black],
+      );
+    }
+
     switch (theme) {
       case LevelTheme.pasture:
         return const LinearGradient(
