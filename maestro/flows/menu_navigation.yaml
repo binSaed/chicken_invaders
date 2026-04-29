@@ -1,0 +1,29 @@
+appId: com.binsaed.chicken_invaders
+name: menu_navigation
+tags:
+  - menu
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertVisible:
+    id: "main_menu_play_button"
+- tapOn:
+    id: "main_menu_play_button"
+- assertVisible:
+    id: "level_select_card_1"
+- tapOn:
+    id: "level_select_back"
+- tapOn:
+    id: "main_menu_settings_button"
+- assertVisible:
+    id: "settings_close"
+- tapOn:
+    id: "settings_close"
+- tapOn:
+    id: "main_menu_high_scores_button"
+- assertVisible:
+    id: "high_scores_close"
+- tapOn:
+    id: "high_scores_close"

@@ -1,0 +1,18 @@
+appId: com.binsaed.chicken_invaders
+name: store_purchase
+tags:
+  - store
+---
+- launchApp:
+    clearState: true
+    arguments:
+      E2E: true
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn:
+    id: "main_menu_store_button"
+- assertVisible:
+    id: "store_tab_upgrades"
+- assertVisible:
+    id: "store_buy_button_fire_rate"
+- takeScreenshot: store_open

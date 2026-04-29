@@ -1,0 +1,17 @@
+appId: com.binsaed.chicken_invaders
+name: level_progression
+tags:
+  - boss
+---
+- launchApp:
+    clearState: true
+    arguments:
+      E2E: true
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn:
+    id: "main_menu_play_button"
+- assertVisible:
+    id: "level_select_card_1"
+- assertVisible:
+    id: "level_select_card_2"

@@ -1,0 +1,23 @@
+appId: com.binsaed.chicken_invaders
+name: settings_persistence
+tags:
+  - menu
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn:
+    id: "main_menu_settings_button"
+- tapOn:
+    id: "settings_mute_toggle"
+- tapOn:
+    id: "settings_close"
+- stopApp
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn:
+    id: "main_menu_settings_button"
+- assertVisible:
+    id: "settings_mute_toggle"

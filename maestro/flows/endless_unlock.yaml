@@ -1,0 +1,13 @@
+appId: com.binsaed.chicken_invaders
+name: endless_unlock
+tags:
+  - boss
+---
+- launchApp:
+    clearState: true
+    arguments:
+      E2E: true
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertVisible:
+    id: "main_menu_endless_button"

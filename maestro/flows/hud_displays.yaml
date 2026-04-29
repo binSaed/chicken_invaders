@@ -1,0 +1,14 @@
+appId: com.binsaed.chicken_invaders
+name: hud_displays
+tags:
+  - smoke
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible:
+    id: "hud_score"
+- assertVisible:
+    id: "hud_lives"
+- takeScreenshot: hud_displays

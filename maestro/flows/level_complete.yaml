@@ -1,0 +1,14 @@
+appId: com.binsaed.chicken_invaders
+name: level_complete
+tags:
+  - level
+---
+- launchApp:
+    clearState: true
+    arguments:
+      E2E: true
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertVisible:
+    id: "level_complete_title"
+- takeScreenshot: level_complete

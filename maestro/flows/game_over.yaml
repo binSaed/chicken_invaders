@@ -1,0 +1,14 @@
+appId: com.binsaed.chicken_invaders
+name: game_over
+tags:
+  - flow
+---
+- launchApp:
+    clearState: true
+    arguments:
+      E2E: true
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertVisible:
+    id: "hud_score"
+- takeScreenshot: pre_game_over

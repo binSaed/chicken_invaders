@@ -1,0 +1,13 @@
+appId: com.binsaed.chicken_invaders
+name: wave_banner
+tags:
+  - level
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertVisible:
+    id: "wave_banner"
+- assertVisible: "WAVE 1"
+- takeScreenshot: wave_banner

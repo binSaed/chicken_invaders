@@ -1,0 +1,18 @@
+appId: com.binsaed.chicken_invaders
+name: level_select_locks
+tags:
+  - menu
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn:
+    id: "main_menu_play_button"
+- assertVisible:
+    id: "level_select_card_1"
+- assertVisible:
+    id: "level_select_card_2"
+- assertVisible:
+    id: "level_select_card_3"
+- takeScreenshot: level_select_locks

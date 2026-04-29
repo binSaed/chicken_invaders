@@ -1,0 +1,23 @@
+appId: com.binsaed.chicken_invaders
+name: pause_resume
+tags:
+  - menu
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn:
+    id: "main_menu_play_button"
+- tapOn:
+    id: "level_select_card_1"
+- assertVisible:
+    id: "hud_pause_button"
+- tapOn:
+    id: "hud_pause_button"
+- assertVisible:
+    id: "pause_resume_button"
+- tapOn:
+    id: "pause_resume_button"
+- assertNotVisible:
+    id: "pause_resume_button"
