@@ -46,7 +46,10 @@ class StorageService {
   }
 
   Future<void> setLevelsCompleted(Set<int> ids) async {
-    await _prefs.setString(keyLevelsCompleted, jsonEncode(ids.toList()..sort()));
+    await _prefs.setString(
+      keyLevelsCompleted,
+      jsonEncode(ids.toList()..sort()),
+    );
   }
 
   Future<void> markLevelComplete(int id) async {
@@ -91,9 +94,7 @@ class StorageService {
   ) async {
     final list = getEndlessHighScores();
     list.add(entry);
-    list.sort(
-      (a, b) => (b['score'] as int).compareTo(a['score'] as int),
-    );
+    list.sort((a, b) => (b['score'] as int).compareTo(a['score'] as int));
     final top = list.take(10).toList();
     await _prefs.setString(keyHighScoresEndless, jsonEncode(top));
     return top;
@@ -139,17 +140,21 @@ class StorageService {
   }
 
   double getMusicVolume() => _prefs.getDouble(keyMusicVolume) ?? 0.7;
+
   Future<void> setMusicVolume(double v) =>
       _prefs.setDouble(keyMusicVolume, v.clamp(0, 1));
 
   double getSfxVolume() => _prefs.getDouble(keySfxVolume) ?? 0.8;
+
   Future<void> setSfxVolume(double v) =>
       _prefs.setDouble(keySfxVolume, v.clamp(0, 1));
 
   bool getMuted() => _prefs.getBool(keyMuted) ?? false;
+
   Future<void> setMuted(bool muted) => _prefs.setBool(keyMuted, muted);
 
   String getControlScheme() => _prefs.getString(keyControlScheme) ?? 'auto';
+
   Future<void> setControlScheme(String scheme) =>
       _prefs.setString(keyControlScheme, scheme);
 }

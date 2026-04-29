@@ -191,6 +191,8 @@ class ChickenInvadersGame extends FlameGame
       ..moveSpeed = GameConfig.playerBaseSpeed * econ.moveSpeedMultiplier();
   }
 
+  void refreshPlayerFromEconomy() => _refreshPlayerFromEconomy();
+
   Future<void> startEndless() async {
     _gameOverHandled = false;
     _clearTransientEntities();

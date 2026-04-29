@@ -12,10 +12,12 @@ class StoreOverlay extends StatefulWidget {
     super.key,
     required this.economy,
     required this.onClose,
+    this.onChanged,
   });
 
   final EconomyService economy;
   final VoidCallback onClose;
+  final VoidCallback? onChanged;
 
   @override
   State<StoreOverlay> createState() => _StoreOverlayState();
@@ -40,6 +42,7 @@ class _StoreOverlayState extends State<StoreOverlay>
   Future<void> _refreshAfter(Future<void> Function() op) async {
     await op();
     if (mounted) setState(() {});
+    widget.onChanged?.call();
   }
 
   @override
@@ -246,12 +249,11 @@ class _CosmeticCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 32,
-            height: 32,
-            decoration: BoxDecoration(
-              color: spec.color,
-              borderRadius: BorderRadius.circular(4),
+          SizedBox(
+            width: 40,
+            height: 40,
+            child: CustomPaint(
+              painter: CosmeticPreviewPainter(slot: spec.slot, color: spec.color),
             ),
           ),
           const SizedBox(width: 12),
@@ -295,5 +297,129 @@ class _CosmeticCard extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+class CosmeticPreviewPainter extends CustomPainter {
+  CosmeticPreviewPainter({required this.slot, required this.color});
+
+  final CosmeticSlot slot;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (slot == CosmeticSlot.ship) {
+      _paintShip(canvas, size);
+    } else {
+      _paintBullet(canvas, size);
+    }
+  }
+
+  void _paintShip(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final hullDark = Color.lerp(color, Colors.black, 0.5) ?? color;
+    final hullLight = Color.lerp(color, Colors.white, 0.4) ?? color;
+
+    final wingPath = Path()
+      ..moveTo(0, h * 0.62)
+      ..lineTo(w * 0.32, h * 0.45)
+      ..lineTo(w * 0.32, h * 0.92)
+      ..lineTo(w * 0.05, h)
+      ..close();
+    final wingPath2 = Path()
+      ..moveTo(w, h * 0.62)
+      ..lineTo(w * 0.68, h * 0.45)
+      ..lineTo(w * 0.68, h * 0.92)
+      ..lineTo(w * 0.95, h)
+      ..close();
+    final wingPaint = Paint()..color = hullDark;
+    canvas.drawPath(wingPath, wingPaint);
+    canvas.drawPath(wingPath2, wingPaint);
+
+    final tipPaint = Paint()..color = const Color(0xFFE53935);
+    canvas.drawCircle(Offset(w * 0.05, h * 0.95), w * 0.06, tipPaint);
+    canvas.drawCircle(Offset(w * 0.95, h * 0.95), w * 0.06, tipPaint);
+
+    final hullPath = Path()
+      ..moveTo(w * 0.5, h * 0.05)
+      ..quadraticBezierTo(w * 0.85, h * 0.4, w * 0.78, h * 0.85)
+      ..lineTo(w * 0.5, h * 0.95)
+      ..lineTo(w * 0.22, h * 0.85)
+      ..quadraticBezierTo(w * 0.15, h * 0.4, w * 0.5, h * 0.05)
+      ..close();
+    final hullPaint = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [hullLight, color, hullDark],
+      ).createShader(Rect.fromLTWH(0, 0, w, h));
+    canvas.drawPath(hullPath, hullPaint);
+
+    canvas.drawCircle(
+      Offset(w * 0.5, h * 0.42),
+      w * 0.16,
+      Paint()..color = const Color(0xFFE0F7FA),
+    );
+    canvas.drawCircle(
+      Offset(w * 0.46, h * 0.38),
+      w * 0.05,
+      Paint()..color = Colors.white.withValues(alpha: 0.85),
+    );
+
+    final noseTip = Path()
+      ..moveTo(w * 0.5, 0)
+      ..lineTo(w * 0.55, h * 0.12)
+      ..lineTo(w * 0.45, h * 0.12)
+      ..close();
+    canvas.drawPath(noseTip, Paint()..color = const Color(0xFFFFEE58));
+  }
+
+  void _paintBullet(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    final glowPaint = Paint()
+      ..color = color.withValues(alpha: 0.5)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.32, h * 0.08, w * 0.36, h * 0.84),
+        Radius.circular(w * 0.18),
+      ),
+      glowPaint,
+    );
+
+    final corePaint = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [
+          Colors.white,
+          color,
+          color.withValues(alpha: 0.6),
+        ],
+      ).createShader(Rect.fromLTWH(w * 0.4, h * 0.1, w * 0.2, h * 0.8));
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.4, h * 0.1, w * 0.2, h * 0.8),
+        const Radius.circular(3),
+      ),
+      corePaint,
+    );
+
+    canvas.drawRect(
+      Rect.fromLTWH(w * 0.46, h * 0.12, w * 0.08, h * 0.76),
+      Paint()..color = Colors.white,
+    );
+
+    final sparkPaint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.9);
+    canvas.drawCircle(Offset(w * 0.5, h * 0.05), w * 0.05, sparkPaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CosmeticPreviewPainter oldDelegate) {
+    return oldDelegate.color != color || oldDelegate.slot != slot;
   }
 }

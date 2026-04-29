@@ -257,6 +257,9 @@ class _GameAppState extends State<GameApp> {
         body: Stack(
           fit: StackFit.expand,
           children: [
+            Positioned.fill(
+              child: _ThemedScreenBackground(theme: _activeTheme),
+            ),
             Center(
               child: AspectRatio(
                 aspectRatio: 360 / 640,
@@ -343,7 +346,11 @@ class _GameAppState extends State<GameApp> {
                             ),
                           );
                         }
-                        return StoreOverlay(economy: econ, onClose: _hideStore);
+                        return StoreOverlay(
+                          economy: econ,
+                          onClose: _hideStore,
+                          onChanged: _onStoreChanged,
+                        );
                       },
                     },
                   ),
@@ -431,6 +438,11 @@ class _GameAppState extends State<GameApp> {
     setState(() {
       _game.overlays.remove(Overlays.store);
     });
+  }
+
+  void _onStoreChanged() {
+    _game.refreshPlayerFromEconomy();
+    if (mounted) setState(() {});
   }
 }
 
