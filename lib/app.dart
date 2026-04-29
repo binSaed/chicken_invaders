@@ -49,6 +49,7 @@ class _GameAppState extends State<GameApp> {
   int _waveBannerNumber = 0;
   LevelCompleteSummary? _levelCompleteSummary;
   LevelTheme? _activeTheme;
+  bool _initialsSubmitted = false;
 
   @override
   void initState() {
@@ -108,6 +109,7 @@ class _GameAppState extends State<GameApp> {
     final level = levelById(levelId);
     setState(() {
       _activeTheme = level.theme;
+      _initialsSubmitted = false;
       _game.overlays
         ..remove(Overlays.mainMenu)
         ..remove(Overlays.levelSelect)
@@ -298,9 +300,10 @@ class _GameAppState extends State<GameApp> {
                           wave: game.state.currentWave,
                           endlessMode: endless,
                           qualifiesAsHighScore: qualifies,
+                          initialsSubmitted: _initialsSubmitted,
                           onRestart: _restartLevel,
                           onMenu: _exitToMenu,
-                          onSubmitInitials: qualifies
+                          onSubmitInitials: qualifies && !_initialsSubmitted
                               ? _submitEndlessHighScore
                               : null,
                         );
@@ -366,6 +369,7 @@ class _GameAppState extends State<GameApp> {
   Future<void> _startEndless() async {
     setState(() {
       _activeTheme = LevelTheme.space;
+      _initialsSubmitted = false;
       _game.overlays
         ..clear()
         ..add(Overlays.hud);
@@ -390,7 +394,11 @@ class _GameAppState extends State<GameApp> {
       'wave': _game.state.currentWave,
       'dateIso': DateTime.now().toIso8601String(),
     });
-    setState(() {});
+    if (mounted) {
+      setState(() {
+        _initialsSubmitted = true;
+      });
+    }
   }
 
   List<HighScore> _loadEndlessScores() {

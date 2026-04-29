@@ -12,6 +12,7 @@ class GameOverOverlay extends StatelessWidget {
     required this.onMenu,
     this.endlessMode = false,
     this.qualifiesAsHighScore = false,
+    this.initialsSubmitted = false,
     this.onSubmitInitials,
   });
 
@@ -21,6 +22,7 @@ class GameOverOverlay extends StatelessWidget {
   final VoidCallback onMenu;
   final bool endlessMode;
   final bool qualifiesAsHighScore;
+  final bool initialsSubmitted;
   final void Function(String initials)? onSubmitInitials;
 
   @override
@@ -51,7 +53,20 @@ class GameOverOverlay extends StatelessWidget {
               PixelText('SCORE $score', fontSize: 12),
               if (endlessMode) PixelText('WAVE $wave', fontSize: 12),
               const SizedBox(height: 14),
-              if (qualifiesAsHighScore && onSubmitInitials != null)
+              if (initialsSubmitted)
+                Column(
+                  key: const ValueKey('game_over_score_saved'),
+                  children: const [
+                    PixelText(
+                      'SCORE SAVED ✓',
+                      fontSize: 12,
+                      color: Colors.greenAccent,
+                      bold: true,
+                    ),
+                    SizedBox(height: 8),
+                  ],
+                )
+              else if (qualifiesAsHighScore && onSubmitInitials != null)
                 _InitialsField(
                   onSubmit: (v) => onSubmitInitials!(v),
                 ),
